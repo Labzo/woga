@@ -9,54 +9,75 @@
         "phone": "",
         "description": "Independent software developer from Budapest, Hungary (sole proprietor, brand: Moisend / Labzo Tech). Builds free, open-source desktop and web tools with Tauri 2.",
         "webpageUrl": {
-            "url": "https://moisend.eu/labzotech/",
-            "wellKnown": "https://moisend.eu/.well-known/funding-manifest-urls"
+            "url": "https://github.com/Labzo"
         }
     },
-    "projects": [{
-        "guid": "woga",
-        "name": "WoGA (Workstation & Gaming app center)",
-        "description": "A free, open-source, cross-platform app center (HU/EN). One catalogue file lists the apps; WoGA installs, updates and launches them on Linux, Windows and macOS without accounts, ads or tracking. Planned: Tauri 2 desktop packages built by GitHub Actions and full offline use.",
-        "webpageUrl": {
-            "url": "https://github.com/Labzo/woga"
-        },
-        "repositoryUrl": {
-            "url": "https://github.com/Labzo/woga"
-        },
-        "licenses": ["spdx:GPL-3.0-or-later"],
-        "tags": ["app-store", "desktop", "linux", "tauri", "package-manager", "open-source"]
-    }],
+    "projects": [
+        {
+            "guid": "woga",
+            "name": "WoGA (Workstation & Gaming app center)",
+            "description": "A free, open-source, cross-platform app center (HU/EN). One catalogue file lists the apps; WoGA installs, updates and launches them on Linux, Windows and macOS without accounts, ads or tracking. Planned: Tauri 2 desktop packages built by GitHub Actions and full offline use.",
+            "webpageUrl": {
+                "url": "https://github.com/Labzo/woga"
+            },
+            "repositoryUrl": {
+                "url": "https://github.com/Labzo/woga"
+            },
+            "licenses": [
+                "spdx:GPL-3.0-or-later"
+            ],
+            "tags": [
+                "app-store",
+                "desktop",
+                "linux",
+                "tauri",
+                "package-manager",
+                "open-source"
+            ]
+        }
+    ],
     "funding": {
-        "channels": [{
-            "guid": "github-sponsors",
-            "type": "payment-provider",
-            "address": "https://github.com/sponsors/Labzo",
-            "description": "GitHub Sponsors (one-time or monthly)."
-        }, {
-            "guid": "bank",
-            "type": "bank",
-            "address": "",
-            "description": "EUR or HUF bank transfer to the developer's business account; details on request."
-        }],
-        "plans": [{
-            "guid": "woga-desktop-1y",
-            "status": "active",
-            "name": "WoGA 1.0: desktop release and offline mode (12 months)",
-            "description": "Part-time development for 12 months (40 hours/month at 45 EUR/hour = 21,600 EUR): Tauri 2 desktop builds for Linux, Windows and macOS via GitHub Actions, signed releases, offline catalogue, automatic updates, accessibility and HU/EN documentation.",
-            "amount": 21600,
-            "currency": "EUR",
-            "frequency": "one-time",
-            "channels": ["bank", "github-sponsors"]
-        }, {
-            "guid": "woga-monthly",
-            "status": "active",
-            "name": "Monthly support",
-            "description": "Any amount helps keep WoGA maintained and free.",
-            "amount": 0,
-            "currency": "EUR",
-            "frequency": "monthly",
-            "channels": ["github-sponsors"]
-        }],
+        "channels": [
+            {
+                "guid": "github-sponsors",
+                "type": "payment-provider",
+                "address": "https://github.com/sponsors/Labzo",
+                "description": "GitHub Sponsors (one-time or monthly)."
+            },
+            {
+                "guid": "bank",
+                "type": "bank",
+                "address": "",
+                "description": "EUR or HUF bank transfer to the developer's business account; details on request."
+            }
+        ],
+        "plans": [
+            {
+                "guid": "woga-desktop-1y",
+                "status": "active",
+                "name": "WoGA 1.0: desktop release and offline mode (12 months)",
+                "description": "Part-time development for 12 months (40 hours/month at 45 EUR/hour = 21,600 EUR): Tauri 2 desktop builds for Linux, Windows and macOS via GitHub Actions, signed releases, offline catalogue, automatic updates, accessibility and HU/EN documentation.",
+                "amount": 21600,
+                "currency": "EUR",
+                "frequency": "one-time",
+                "channels": [
+                    "bank",
+                    "github-sponsors"
+                ]
+            },
+            {
+                "guid": "woga-monthly",
+                "status": "active",
+                "name": "Monthly support",
+                "description": "Any amount helps keep WoGA maintained and free.",
+                "amount": 0,
+                "currency": "EUR",
+                "frequency": "monthly",
+                "channels": [
+                    "github-sponsors"
+                ]
+            }
+        ],
         "history": []
     }
 }
