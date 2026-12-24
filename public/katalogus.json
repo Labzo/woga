@@ -60,7 +60,7 @@
       "id": "adge",
       "name": "AdGe",
       "kind": "workstation",
-      "status": "soon",
+      "status": "dev",
       "run": "desktop",
       "icon": "ikonok/app/adge_sotet.svg",
       "summary": {
