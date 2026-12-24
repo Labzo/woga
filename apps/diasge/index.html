@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>DiAsGe</title>
+  <link rel="icon" href="diasge.svg" />
+</head>
+<body>
+  <header class="top">
+    <img class="mark" src="diasge.svg" alt="" />
+    <div class="brand"><h1>DiAsGe</h1><p data-t="tagline"></p></div>
+    <button class="lang" id="lang" type="button"></button>
+  </header>
+  <p class="local" data-t="local"></p>
+  <main class="cols">
+    <form id="profile" class="card" novalidate></form>
+    <section>
+      <div class="bar" role="group" id="outputs"></div>
+      <p class="meta" id="hint"></p>
+      <pre id="out" class="card out" tabindex="0"></pre>
+      <div class="row">
+        <button type="button" id="dl"></button>
+        <button type="button" class="alt" id="copy"></button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <section class="card tools">
+        <h2 data-t="backup"></h2>
+        <p class="meta" data-t="backupHelp"></p>
+        <div class="row">
+          <button type="button" class="alt" id="export"></button>
+          <label class="btnlike alt" id="importLabel"><input type="file" id="import" accept="application/json,.json" hidden /><span></span></label>
+          <button type="button" class="alt danger" id="reset"></button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer data-t="footer"></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

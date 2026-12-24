@@ -1,0 +1,26 @@
+# DiAsGe telepítése (fejlesztői béta, v0.1.0)
+
+A telepítők a GitHubon, a **Releases** alatt vannak: https://github.com/Labzo/woga/releases (a „DiAsGe … (fejlesztői béta)” kiadás). A béta nincs digitálisan aláírva, a rendszer figyelmeztethet.
+
+## Windows 10/11
+1. Töltsd le: `DiAsGe_0.1.0_x64-setup.exe` (vagy `DiAsGe_0.1.0_x64_hu-HU.msi`).
+2. SmartScreen-figyelmeztetésnél: **További információ → Futtatás mindenképp**.
+3. Rendszergazdai jog nem kell. Indítás: Start menü → **DiAsGe**.
+
+## Ubuntu / Moisend Zygota (x86-64)
+```
+sudo apt install ./DiAsGe_0.1.0_amd64.deb
+```
+vagy telepítés nélkül: `chmod +x DiAsGe_0.1.0_amd64.AppImage && ./DiAsGe_0.1.0_amd64.AppImage`
+
+## Fedora
+```
+sudo dnf install ./DiAsGe-0.1.0-1.x86_64.rpm
+```
+
+## Ha az asszisztenst teljesen a saját gépeden akarod futtatni (nem kötelező)
+1. Telepítsd az Ollamát: https://ollama.com/download
+2. Töltsd le a modellt: `ollama pull llama3.2` (vagy amit a DiAsGe-ben megadtál).
+3. A DiAsGe-ből letöltött `Modelfile` mappájában: `ollama create <név> -f Modelfile`, majd `ollama run <név>`.
+
+A DiAsGe maga nem kapcsolódik szerverhez, és nem küld adatot.

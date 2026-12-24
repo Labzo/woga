@@ -28,12 +28,12 @@
       "id": "diasge",
       "name": "DiAsGe",
       "kind": "workstation",
-      "status": "soon",
-      "run": "server",
+      "status": "dev",
+      "run": "desktop",
       "icon": "ikonok/app/diasge_sotet.svg",
       "summary": {
-        "hu": "Digitális asszisztens generátor: digitális ikerből saját nevű asszisztens, a szerveren.",
-        "en": "Digital assistant generator: a named assistant built from a digital twin, on your own server."
+        "hu": "Digitális asszisztens generátor: digitális ikerből saját nevű asszisztens. Claude-hoz, ChatGPT-hez, Geminihez, vagy teljesen a saját gépeden (Ollama).",
+        "en": "Digital assistant generator: a named assistant built from your digital twin, for Claude, ChatGPT, Gemini, or fully on your own computer (Ollama)."
       },
       "license": "GPL-3.0",
       "url": null,
