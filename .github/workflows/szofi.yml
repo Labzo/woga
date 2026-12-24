@@ -1,11 +1,13 @@
 # Szo-Fi asztali app (Tauri 2): teszt, webes build, Linux (deb, AppImage, rpm) és Windows (nsis, msi) csomag.
-# Minden változásnál workflow-artifact. Egy szofi-v* tag GitHub pre-release-t is készít a csomagokkal.
+# Minden változásnál workflow-artifact. Egy közzétett szofi-v* kiadáshoz (release) feltölti a telepítőket.
 name: Szo-Fi build
 
 on:
   push:
+    branches: ['**']
     paths: ['apps/szofi/**', '.github/workflows/szofi.yml']
-    tags: ['szofi-v*']
+  release:
+    types: [published]
   pull_request:
     paths: ['apps/szofi/**', '.github/workflows/szofi.yml']
   workflow_dispatch:
@@ -68,7 +70,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/szofi-v')
+    if: github.event_name == 'release' && startsWith(github.ref, 'refs/tags/szofi-v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -86,5 +88,6 @@ jobs:
         with:
           name: Szo-Fi ${{ github.ref_name }} (fejlesztői béta)
           prerelease: true
+          tag_name: ${{ github.ref_name }}
           body_path: apps/szofi/docs/KIADAS.md
           files: out/*
