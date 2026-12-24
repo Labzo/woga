@@ -3,7 +3,7 @@
 A telepítők a GitHubon, a **Releases** alatt vannak: https://github.com/Labzo/woga/releases (a „Szo-Fi … (fejlesztői béta)” kiadás). A béta még nincs digitálisan aláírva, ezért a rendszer figyelmeztetést mutathat: ez ennél a kiadásnál várható.
 
 ## Windows 10/11
-1. Töltsd le a `Szo-Fi_0.1.0_x64-setup.exe` fájlt (vagy a `.msi`-t, ha céges telepítést szeretnél).
+1. Töltsd le a `Szo-Fi_0.1.0_x64-setup.exe` fájlt (vagy a `Szo-Fi_0.1.0_x64_hu-HU.msi`-t, ha céges telepítést szeretnél; angolul `…_en-US.msi`).
 2. Indítsd el. Ha a SmartScreen „A Windows megvédte a számítógépet” ablakot mutatja: **További információ → Futtatás mindenképp**.
 3. A telepítő magyarul kérdez, rendszergazdai jog nem kell (a saját felhasználódhoz települ).
 4. Indítás: Start menü → **Szo-Fi**.
@@ -13,7 +13,7 @@ A telepítők a GitHubon, a **Releases** alatt vannak: https://github.com/Labzo/
 ```
 sudo apt install ./Szo-Fi_0.1.0_amd64.deb
 ```
-Indítás: alkalmazások között **Szo-Fi**, vagy terminálból `szo-fi`.
+Indítás: az alkalmazások között **Szo-Fi**.
 
 **AppImage (telepítés nélkül):**
 ```
@@ -28,7 +28,7 @@ sudo dnf install ./Szo-Fi-0.1.0-1.x86_64.rpm
 
 ## Eltávolítás
 - Windows: Beállítások → Alkalmazások → Szo-Fi → Eltávolítás.
-- Ubuntu: `sudo apt remove szo-fi`.
+- Ubuntu: a Szoftverek alkalmazásban, vagy `apt list --installed | grep -i szo` után `sudo apt remove <a talált név>`.
 
 Eltávolítás előtt mentsd el a listát (**Mentés fájlba**), mert az adatok a gépen, az app tárhelyén vannak.
 
