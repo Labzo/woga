@@ -66,3 +66,4 @@ input[type=color] { width: 64px; padding: 2px; }
 button:disabled { opacity: .5; cursor: not-allowed; }
 .bar { margin-top: 0; }
 @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+.cols > * { min-width: 0; }

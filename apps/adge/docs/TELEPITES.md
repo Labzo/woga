@@ -7,6 +7,11 @@ A telepítők a GitHubon, a **Releases** alatt vannak: https://github.com/Labzo/
 2. SmartScreen-figyelmeztetésnél: **További információ → Futtatás mindenképp**.
 3. Rendszergazdai jog nem kell. Indítás: Start menü → **AdGe**.
 
+## Android (telefon, tablet; arm64, Android 7 vagy újabb)
+1. Töltsd le a telefonra: `AdGe_0.1.0_android-arm64.apk`.
+2. Nyisd meg. Ha a telefon rákérdez, engedélyezd a böngészőnek az **ismeretlen forrásból való telepítést**.
+3. Play Protect-figyelmeztetésnél: **Telepítés mindenképp**. (A béta nem a Play Áruházból jön, ezért figyelmeztet.)
+
 ## Ubuntu / Moisend Zygota (x86-64)
 ```
 sudo apt install ./AdGe_0.1.0_amd64.deb

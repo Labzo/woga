@@ -4,6 +4,7 @@ Minden havidíjas digitális szolgáltatásod egy helyen (internet, mobil, strea
 
 ### Letöltés
 - **Windows 10/11**: `Szo-Fi_0.1.0_x64-setup.exe` (vagy `Szo-Fi_0.1.0_x64_hu-HU.msi`)
+- **Android (arm64)**: `Szo-Fi_0.1.0_android-arm64.apk` – telepítés: lásd TELEPITES.md
 - **Ubuntu / Moisend Zygota**: `Szo-Fi_0.1.0_amd64.deb` (vagy `.AppImage`)
 - **Fedora**: `Szo-Fi-0.1.0-1.x86_64.rpm`
 

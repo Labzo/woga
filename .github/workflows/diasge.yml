@@ -1,4 +1,4 @@
-# DiAsGe asztali app (Tauri 2): teszt, webes build, Linux (deb, AppImage, rpm) és Windows (nsis, msi) csomag.
+# DiAsGe asztali app (Tauri 2): teszt, webes build, Linux (deb, AppImage, rpm) és Windows (nsis, msi) csomag, Android APK (arm64).
 # Minden változásnál workflow-artifact. Egy közzétett diasge-v* kiadáshoz (release) feltölti a telepítőket.
 name: DiAsGe build
 
@@ -69,9 +69,51 @@ jobs:
             apps/diasge/src-tauri/target/release/bundle/msi/*.msi
           if-no-files-found: error
 
+  android:
+    name: android-arm64
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Android NDK
+        working-directory: .
+        run: |
+          sdkmanager --install "ndk;27.2.12479018" "platforms;android-34" "build-tools;34.0.0"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: apps/diasge/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/diasge/src-tauri -> target
+      - run: npm ci
+      - name: Tauri Android init
+        run: npx tauri android init --ci
+      - name: Tauri Android build (debug-aláírt APK, közvetlenül telepíthető)
+        run: npx tauri android build --apk --debug --target aarch64
+      - name: APK átnevezése
+        run: |
+          f=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          v=$(node -p "require('./package.json').version")
+          cp "$f" "DiAsGe_${v}_android-arm64.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diasge-android-arm64
+          path: apps/diasge/DiAsGe_*_android-arm64.apk
+          if-no-files-found: error
+
   release:
     if: github.event_name == 'release' && startsWith(github.ref, 'refs/tags/diasge-v')
-    needs: build
+    needs: [build, android]
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -8,6 +8,11 @@ A telepítők a GitHubon, a **Releases** alatt vannak: https://github.com/Labzo/
 3. A telepítő magyarul kérdez, rendszergazdai jog nem kell (a saját felhasználódhoz települ).
 4. Indítás: Start menü → **Szo-Fi**.
 
+## Android (telefon, tablet; arm64, Android 7 vagy újabb)
+1. Töltsd le a telefonra: `Szo-Fi_0.1.0_android-arm64.apk`.
+2. Nyisd meg. Ha a telefon rákérdez, engedélyezd a böngészőnek az **ismeretlen forrásból való telepítést**.
+3. Play Protect-figyelmeztetésnél: **Telepítés mindenképp**. (A béta nem a Play Áruházból jön, ezért figyelmeztet.)
+
 ## Ubuntu / Moisend Zygota (x86-64)
 **.deb (ajánlott):**
 ```
