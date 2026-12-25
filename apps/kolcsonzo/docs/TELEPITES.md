@@ -1,6 +1,6 @@
 # Kölcsönző telepítése (fejlesztői béta, v0.1.0)
 
-A telepítők a GitHubon, a **Releases** alatt vannak: https://github.com/Labzo/woga/releases (a „Kölcsönző … (fejlesztői béta)” kiadás). A béta még nincs digitálisan aláírva, ezért a rendszer figyelmeztetést mutathat: ez ennél a kiadásnál várható.
+A telepítők a Google Drive-on, a „Moisend fejlesztői béták / Kölcsönző v0.1.x” mappában vannak. A béta még nincs digitálisan aláírva, ezért a rendszer figyelmeztetést mutathat: ez ennél a kiadásnál várható.
 
 ## Windows 10/11
 1. Töltsd le a `Kolcsonzo_0.1.0_x64-setup.exe` fájlt (vagy a `Kolcsonzo_0.1.0_x64_hu-HU.msi`-t céges telepítéshez; angolul `…_en-US.msi`).
@@ -27,6 +27,9 @@ chmod +x Kolcsonzo_0.1.0_amd64.AppImage
 ```
 sudo dnf install ./Kolcsonzo-0.1.0-1.x86_64.rpm
 ```
+
+## Béta-kód (első indítás)
+Első indításkor az app béta-kódot kér. Díjmentesen kapod: lépj be a https://moisend.eu/fiok/ oldalon (vagy regisztrálj), és a „Fejlesztői béta” résznél kattints a „Jelentkezem” gombra. Másold be a kódot, és kattints a „Kód megadása” gombra. A kód 30 napig érvényes, internet nélkül is működik.
 
 ## Eltávolítás
 - Windows: Beállítások → Alkalmazások → Kolcsonzo → Eltávolítás.
