@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Kölcsönző</title>
+  <link rel="icon" href="kolcsonzo.svg" />
+</head>
+<body>
+  <header class="top">
+    <img class="mark" src="kolcsonzo.svg" alt="" />
+    <div class="brand">
+      <h1>Kölcsönző</h1>
+      <p data-t="tagline"></p>
+    </div>
+    <button class="lang" id="lang" type="button"></button>
+  </header>
+  <p class="local" data-t="local"></p>
+  <main>
+    <section class="sum" id="sum" aria-live="polite"></section>
+    <section class="soon" id="attn" aria-live="polite"></section>
+    <nav class="bar tabs" role="tablist" id="tabs"></nav>
+    <div id="view"></div>
+    <p class="err" id="err" role="alert"></p>
+    <section class="tools card">
+      <h2 data-t="backup"></h2>
+      <p class="meta" data-t="backupHelp"></p>
+      <div class="row">
+        <button type="button" class="alt" id="export"></button>
+        <label class="btnlike alt" id="importLabel"><input type="file" id="import" accept="application/json,.json" hidden /><span></span></label>
+        <button type="button" class="alt" id="csvItems"></button>
+        <button type="button" class="alt" id="csvLoans"></button>
+        <button type="button" class="alt danger" id="reset"></button>
+      </div>
+    </section>
+  </main>
+  <div id="labels" class="labels" hidden></div>
+  <footer data-t="footer"></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
