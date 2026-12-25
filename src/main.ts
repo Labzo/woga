@@ -44,6 +44,14 @@ function actionButton(a: App): HTMLButtonElement {
   return b;
 }
 
+function betaNote(): HTMLElement {
+  const p = el('p', 'beta-note', t().beta + ' ');
+  const l = el('a', '', 'moisend.eu/fiok') as HTMLAnchorElement;
+  l.href = 'https://moisend.eu/fiok/'; l.target = '_blank'; l.rel = 'noopener';
+  l.addEventListener('click', ev => ev.stopPropagation());
+  p.append(l); return p;
+}
+
 function launch(a: App): void {
   if (!a.url) { openDetail(a, false, t().noUrl); return; }
   window.open(a.url, '_blank', 'noopener');
@@ -86,7 +94,9 @@ function renderGrid(): void {
     const names = el('div');
     names.append(el('h2', '', a.name), el('div', `kind ${a.kind}`, t()[a.kind]));
     top.append(icon, names, el('span', 'order', `${a.order}.`));
-    card.append(top, statusRow(effective(a)), el('p', 'summary', a.summary[lang]), actionButton(a));
+    card.append(top, statusRow(effective(a)), el('p', 'summary', a.summary[lang]));
+    if (a.beta) card.append(betaNote());
+    card.append(actionButton(a));
     card.addEventListener('click', () => openDetail(a));
     card.addEventListener('keydown', e => { if (e.key === 'Enter') openDetail(a); });
     grid.append(card);
@@ -109,7 +119,9 @@ function openDetail(a: App, focusInvite = false, note?: string): void {
   head.append(icon, names);
   const dl = el('dl');
   dl.append(el('dt', '', t().howRuns), el('dd', '', t().run[a.run]), el('dt', '', t().license), el('dd', '', a.license));
-  d.append(head, statusRow(s), el('p', 'summary', a.summary[lang]), dl);
+  d.append(head, statusRow(s), el('p', 'summary', a.summary[lang]));
+  if (a.beta) d.append(betaNote());
+  d.append(dl);
   if (note) d.append(el('p', 'note', note));
   if (s === 'invite') {
     const form = el('form', 'invite');

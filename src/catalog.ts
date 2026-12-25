@@ -16,6 +16,8 @@ export interface App {
   url: string | null;
   /** SHA-256 hex of the invite code, for apps with status "invite" */
   inviteHash: string | null;
+  /** Fejlesztői béta: a telepített app 30 napos béta-kódot kér (moisend.eu-fiók) */
+  beta?: boolean;
 }
 export interface Catalog {
   updated: string;

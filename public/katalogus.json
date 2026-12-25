@@ -21,7 +21,8 @@
       },
       "license": "AGPL-3.0 + CC BY-NC-SA",
       "url": null,
-      "inviteHash": null
+      "inviteHash": null,
+      "beta": true
     },
     {
       "order": 2,
@@ -37,7 +38,8 @@
       },
       "license": "GPL-3.0",
       "url": null,
-      "inviteHash": null
+      "inviteHash": null,
+      "beta": true
     },
     {
       "order": 3,
@@ -69,7 +71,8 @@
       },
       "license": "GPL-3.0",
       "url": null,
-      "inviteHash": null
+      "inviteHash": null,
+      "beta": true
     },
     {
       "order": 5,
@@ -85,7 +88,8 @@
       },
       "license": "GPL-3.0",
       "url": null,
-      "inviteHash": null
+      "inviteHash": null,
+      "beta": true
     }
   ],
   "status_values": {
