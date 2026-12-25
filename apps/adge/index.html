@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>AdGe</title>
+  <link rel="icon" href="adge.svg" />
+</head>
+<body>
+  <header class="top">
+    <img class="mark" src="adge.svg" alt="" />
+    <div class="brand"><h1>AdGe</h1><p data-t="tagline"></p></div>
+    <button class="lang" id="lang" type="button"></button>
+  </header>
+  <p class="local" data-t="local"></p>
+  <main class="cols">
+    <form id="brief" class="card" novalidate></form>
+    <section>
+      <div class="bar" role="group" id="variants"></div>
+      <div class="preview card"><canvas id="cv" aria-label=""></canvas></div>
+      <pre id="txt" class="card txt" aria-live="polite"></pre>
+      <div class="row">
+        <button type="button" id="png"></button>
+        <button type="button" class="alt" id="copy"></button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </section>
+  </main>
+  <footer data-t="footer"></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
