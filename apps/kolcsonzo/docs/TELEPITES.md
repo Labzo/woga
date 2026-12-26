@@ -28,8 +28,8 @@ chmod +x Kolcsonzo_0.1.0_amd64.AppImage
 sudo dnf install ./Kolcsonzo-0.1.0-1.x86_64.rpm
 ```
 
-## Béta-kód (első indítás)
-Első indításkor az app béta-kódot kér. Díjmentesen kapod: lépj be a https://moisend.eu/fiok/ oldalon (vagy regisztrálj), és a „Fejlesztői béta” résznél kattints a „Jelentkezem” gombra. Másold be a kódot, és kattints a „Kód megadása” gombra. A kód 30 napig érvényes, internet nélkül is működik.
+## Használat kód nélkül
+Az app nyílt forráskódú (GPL-3.0): regisztráció és kód nélkül, korlátlanul használható.
 
 ## Eltávolítás
 - Windows: Beállítások → Alkalmazások → Kolcsonzo → Eltávolítás.

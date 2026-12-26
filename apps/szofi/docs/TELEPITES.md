@@ -40,7 +40,5 @@ Eltávolítás előtt mentsd el a listát (**Mentés fájlba**), mert az adatok 
 ## Hol vannak az adataim?
 Csak a gépeden, a Szo-Fi saját webview-tárhelyén (Windows: `%LOCALAPPDATA%\eu.moisend.szofi`, Linux: `~/.local/share/eu.moisend.szofi`). A program nem kapcsolódik szerverhez, és nem küld adatot.
 
-## Béta-kód (első indítás)
-Első indításkor az app béta-kódot kér. Díjmentesen kapod: lépj be a https://moisend.eu/fiok/ oldalon (vagy regisztrálj), és a „Fejlesztői béta” résznél kattints a „Jelentkezem” gombra. Másold be a kódot, és kattints a „Kód megadása” gombra. A kód 30 napig érvényes, internet nélkül is működik.
-
-A béta-kódot csak a hivatalos Moisend-telepítők kérik. Ha a nyílt forráskódból saját magad fordítod az appot (npm run tauri build), az kód nélkül, korlátlanul fut.
+## Használat kód nélkül
+Az app nyílt forráskódú (GPL-3.0): regisztráció és kód nélkül, korlátlanul használható.

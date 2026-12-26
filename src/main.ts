@@ -45,11 +45,7 @@ function actionButton(a: App): HTMLButtonElement {
 }
 
 function betaNote(): HTMLElement {
-  const p = el('p', 'beta-note', t().beta + ' ');
-  const l = el('a', '', 'moisend.eu/fiok') as HTMLAnchorElement;
-  l.href = 'https://moisend.eu/fiok/'; l.target = '_blank'; l.rel = 'noopener';
-  l.addEventListener('click', ev => ev.stopPropagation());
-  p.append(l); return p;
+  return el('p', 'beta-note', t().beta);
 }
 
 function launch(a: App): void {

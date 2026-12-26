@@ -30,7 +30,5 @@ sudo dnf install ./DiAsGe-0.2.0-1.x86_64.rpm
 
 A DiAsGe maga nem kapcsolódik szerverhez, és nem küld adatot.
 
-## Béta-kód (első indítás)
-Első indításkor az app béta-kódot kér. Díjmentesen kapod: lépj be a https://moisend.eu/fiok/ oldalon (vagy regisztrálj), és a „Fejlesztői béta” résznél kattints a „Jelentkezem” gombra. Másold be a kódot, és kattints a „Kód megadása” gombra. A kód 30 napig érvényes, internet nélkül is működik.
-
-A béta-kódot csak a hivatalos Moisend-telepítők kérik. Ha a nyílt forráskódból saját magad fordítod az appot (npm run tauri build), az kód nélkül, korlátlanul fut.
+## Használat kód nélkül
+Az app nyílt forráskódú (GPL-3.0): regisztráció és kód nélkül, korlátlanul használható.
