@@ -1,8 +1,8 @@
 {
   "name": "diasge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "DiAsGe \u2013 digit\u00e1lis asszisztens gener\u00e1tor (digit\u00e1lis ikerb\u0151l saj\u00e1t nev\u0171 asszisztens), a WoGA app",
+  "description": "DiAsGe – digitális asszisztens generátor (digitális ikerből saját nevű asszisztens), a WoGA app",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
@@ -16,5 +16,8 @@
     "@tauri-apps/cli": "^2.12.4",
     "typescript": "5.9.3",
     "vite": "8.3.5"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.3.0"
   }
 }

@@ -1,5 +1,10 @@
 # Szo-Fi változásnapló
 
+## 0.2.0 – 2026-12-25
+- Fejlesztői béta-kód: a telepített app első indításkor személyre szóló béta-kódot kér, amely a moisend.eu ügyfélfiókban, a „Fejlesztői béta” résznél igényelhető díjmentesen. A kód 30 napig érvényes, internet nélkül is működik (Ed25519-aláírás).
+- Lejáratkor, vagy ha a gép óráját visszaállítják, az app újra kódot kér.
+- Böngészőben (bemutató) nincs kódkérés.
+
 ## 0.1.0 – fejlesztői béta (2026-12-24)
 Első kiadás, Tauri 2 asztali app (Windows, Linux).
 - Szolgáltatások felvétele, szerkesztése, törlése (név, típus, díj, havi/éves, megújulás, lemondási link)
