@@ -36,7 +36,7 @@
         "hu": "Digitális asszisztens generátor: digitális ikerből saját nevű asszisztens. Claude-hoz, ChatGPT-hez, Geminihez, vagy teljesen a saját gépeden (Ollama).",
         "en": "Digital assistant generator: a named assistant built from your digital twin, for Claude, ChatGPT, Gemini, or fully on your own computer (Ollama)."
       },
-      "license": "GPL-3.0",
+      "license": "GPL-3.0-or-later",
       "url": null,
       "inviteHash": null,
       "beta": true
@@ -69,7 +69,7 @@
         "hu": "Hirdetés generátor bárkinek: szöveg és kép.",
         "en": "Ad generator for anyone: text and images."
       },
-      "license": "GPL-3.0",
+      "license": "GPL-3.0-or-later",
       "url": null,
       "inviteHash": null,
       "beta": true
@@ -86,7 +86,7 @@
         "hu": "Szolgáltatásfigyelő: internet, mobil, streaming, felhő, minden havidíjas szolgáltatásod egy helyen. Az adataid a saját gépeden maradnak.",
         "en": "Digital Services Monitor: internet, mobile, streaming, cloud, all your recurring services in one place. Your data stays on your computer."
       },
-      "license": "GPL-3.0",
+      "license": "GPL-3.0-or-later",
       "url": null,
       "inviteHash": null,
       "beta": true
@@ -103,7 +103,7 @@
         "hu": "Univerzális kölcsönzéskezelő: könyv, eszköz, szerszám, e-könyv, licenc, bármi, amit kölcsönadsz. Határidők, késések, QR-címkék. Az adataid a saját gépeden maradnak.",
         "en": "Universal lending manager: books, devices, tools, e-books, licences, anything you lend. Due dates, overdue alerts, QR labels. Your data stays on your computer."
       },
-      "license": "GPL-3.0",
+      "license": "GPL-3.0-or-later",
       "url": null,
       "inviteHash": null
     }

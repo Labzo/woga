@@ -2,6 +2,7 @@ import './tokens.css';
 import './style.css';
 import { dict, initialLang, saveLang, type Lang, type Status } from './i18n';
 import { loadCatalog, sha256Hex, isUnlocked, unlock, type App, type Catalog, type Kind } from './catalog';
+import { loadSupply, supplyPanel, type SupplyRecord } from './supply';
 
 const BADGE: Record<Status, string> = {
   open: 'ikonok/allapot/zold_nyilt.svg',
@@ -14,6 +15,7 @@ const STATUS_ORDER: Status[] = ['open', 'invite', 'dev', 'soon'];
 let lang: Lang = initialLang();
 let filter: 'all' | Kind = 'all';
 let catalog: Catalog | null = null;
+let supply: Map<string, SupplyRecord> | null = null;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
@@ -118,6 +120,7 @@ function openDetail(a: App, focusInvite = false, note?: string): void {
   d.append(head, statusRow(s), el('p', 'summary', a.summary[lang]));
   if (a.beta) d.append(betaNote());
   d.append(dl);
+  if (supply) d.append(supplyPanel(supply.get(a.id), lang, el));
   if (note) d.append(el('p', 'note', note));
   if (s === 'invite') {
     const form = el('form', 'invite');
@@ -160,3 +163,6 @@ applyLang();
 loadCatalog()
   .then(c => { catalog = c; applyLang(); })
   .catch(() => { const e = $('empty'); e.hidden = false; e.textContent = t().loadError; });
+loadSupply()
+  .then(m => { supply = m; })
+  .catch(() => { supply = null; });

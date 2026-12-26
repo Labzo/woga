@@ -36,7 +36,7 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 24px 16
 .legend li { display: flex; align-items: center; gap: 8px; }
 .empty { color: var(--woga-text-muted); }
 footer { text-align: center; font-size: 13px; color: var(--woga-text-muted); padding: 0 16px 24px; }
-dialog { width: min(480px, calc(100vw - 32px)); border: 1px solid var(--woga-border); border-radius: var(--woga-radius-card); padding: 20px; background: var(--woga-surface); color: var(--woga-text); display: none; }
+dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--woga-border); border-radius: var(--woga-radius-card); padding: 20px; background: var(--woga-surface); color: var(--woga-text); display: none; }
 dialog[open] { display: flex; flex-direction: column; gap: 12px; }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
 dialog .icon { width: 72px; height: 72px; }
@@ -52,3 +52,13 @@ dt { color: var(--woga-text-muted); } dd { margin: 0; }
 
 .preview { margin: 0; padding: 10px 16px; text-align: center; font-size: 14px; font-weight: 600; background: var(--woga-status-dev); color: var(--woga-ink); }
 .beta-note { font-size: .85rem; margin: .4rem 0; padding: .35rem .5rem; border-left: 3px solid #e0b100; background: color-mix(in srgb, #e0b100 12%, transparent); border-radius: 4px; }
+.supply { border-top: 1px solid var(--woga-border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.supply h3 { margin: 0; font-size: 16px; }
+.supply h4 { margin: 4px 0 0; font-size: 14px; }
+.supply p { margin: 0; }
+.supply a { color: inherit; overflow-wrap: anywhere; }
+.supply ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.supply .sha { font-size: 12px; overflow-wrap: anywhere; }
+.supply .muted { color: var(--woga-text-muted); }
+.supply .ok { color: var(--woga-text); }
+.supply .warn { font-weight: 600; }

@@ -34,8 +34,10 @@ jobs:
       - run: npm test
       - name: Validate all records (open source licence required)
         run: node bin/woga-supply.mjs validate --require-osi data/*.json
-      - name: Build the CC0 index
-        run: node bin/woga-supply.mjs index data/*.json --out ../public/supply.json
+      - name: The committed CC0 index (public/supply.json) must match the records
+        run: |
+          node bin/woga-supply.mjs index data/*.json --out ../public/supply.json
+          git diff --exit-code -- ../public/supply.json
       - uses: actions/upload-artifact@v4
         with:
           name: woga-supply-index

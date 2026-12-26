@@ -1,0 +1,202 @@
+{
+  "format": "woga-supply-index",
+  "schemaVersion": "1",
+  "updatedAt": "2026-12-26",
+  "license": "CC0-1.0",
+  "records": [
+    {
+      "schemaVersion": "1",
+      "id": "adge",
+      "name": "AdGe",
+      "summary": {
+        "en": "Ad generator for anyone: text and images.",
+        "hu": "Hirdetés generátor bárkinek: szöveg és kép."
+      },
+      "purl": "pkg:github/labzo/woga#apps/adge",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "evidence": "apps/adge/package.json"
+      },
+      "source": {
+        "repository": "https://github.com/Labzo/woga",
+        "path": "apps/adge",
+        "ref": "main"
+      },
+      "maintainers": [
+        {
+          "name": "Labant Zoltán László (Moisend)",
+          "url": "https://moisend.eu"
+        }
+      ],
+      "upstream": [],
+      "build": {
+        "system": "github-actions",
+        "workflow": ".github/workflows/adge.yml",
+        "provenance": "none"
+      },
+      "releases": [],
+      "vulnerabilities": {
+        "source": "OSV",
+        "status": "not-checked",
+        "checkedAt": null
+      },
+      "updatedAt": "2026-12-26",
+      "licenseOsiApproved": true
+    },
+    {
+      "schemaVersion": "1",
+      "id": "diasge",
+      "name": "DiAsGe",
+      "summary": {
+        "en": "Digital assistant generator: a named assistant built from your digital twin, for Claude, ChatGPT, Gemini, or fully on your own computer (Ollama).",
+        "hu": "Digitális asszisztens generátor: digitális ikerből saját nevű asszisztens. Claude-hoz, ChatGPT-hez, Geminihez, vagy teljesen a saját gépeden (Ollama)."
+      },
+      "purl": "pkg:github/labzo/woga#apps/diasge",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "evidence": "apps/diasge/package.json"
+      },
+      "source": {
+        "repository": "https://github.com/Labzo/woga",
+        "path": "apps/diasge",
+        "ref": "main"
+      },
+      "maintainers": [
+        {
+          "name": "Labant Zoltán László (Moisend)",
+          "url": "https://moisend.eu"
+        }
+      ],
+      "upstream": [],
+      "build": {
+        "system": "github-actions",
+        "workflow": ".github/workflows/diasge.yml",
+        "provenance": "none"
+      },
+      "releases": [],
+      "vulnerabilities": {
+        "source": "OSV",
+        "status": "not-checked",
+        "checkedAt": null
+      },
+      "updatedAt": "2026-12-26",
+      "licenseOsiApproved": true
+    },
+    {
+      "schemaVersion": "1",
+      "id": "kolcsonzo",
+      "name": "Kölcsönző",
+      "summary": {
+        "en": "Universal lending manager: books, devices, tools, e-books, licences, anything you lend. Due dates, overdue alerts, QR labels. Your data stays on your computer.",
+        "hu": "Univerzális kölcsönzéskezelő: könyv, eszköz, szerszám, e-könyv, licenc, bármi, amit kölcsönadsz. Határidők, késések, QR-címkék. Az adataid a saját gépeden maradnak."
+      },
+      "purl": "pkg:github/labzo/woga#apps/kolcsonzo",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "evidence": "apps/kolcsonzo/package.json"
+      },
+      "source": {
+        "repository": "https://github.com/Labzo/woga",
+        "path": "apps/kolcsonzo",
+        "ref": "main"
+      },
+      "maintainers": [
+        {
+          "name": "Labant Zoltán László (Moisend)",
+          "url": "https://moisend.eu"
+        }
+      ],
+      "upstream": [],
+      "build": {
+        "system": "github-actions",
+        "workflow": ".github/workflows/kolcsonzo.yml",
+        "provenance": "none"
+      },
+      "releases": [],
+      "vulnerabilities": {
+        "source": "OSV",
+        "status": "not-checked",
+        "checkedAt": null
+      },
+      "updatedAt": "2026-12-26",
+      "licenseOsiApproved": true
+    },
+    {
+      "schemaVersion": "1",
+      "id": "szofi",
+      "name": "Szo-Fi",
+      "summary": {
+        "en": "Digital Services Monitor: internet, mobile, streaming, cloud, all your recurring services in one place. Your data stays on your computer.",
+        "hu": "Szolgáltatásfigyelő: internet, mobil, streaming, felhő, minden havidíjas szolgáltatásod egy helyen. Az adataid a saját gépeden maradnak."
+      },
+      "purl": "pkg:github/labzo/woga#apps/szofi",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "evidence": "apps/szofi/package.json"
+      },
+      "source": {
+        "repository": "https://github.com/Labzo/woga",
+        "path": "apps/szofi",
+        "ref": "main"
+      },
+      "maintainers": [
+        {
+          "name": "Labant Zoltán László (Moisend)",
+          "url": "https://moisend.eu"
+        }
+      ],
+      "upstream": [],
+      "build": {
+        "system": "github-actions",
+        "workflow": ".github/workflows/szofi.yml",
+        "provenance": "none"
+      },
+      "releases": [],
+      "vulnerabilities": {
+        "source": "OSV",
+        "status": "not-checked",
+        "checkedAt": null
+      },
+      "updatedAt": "2026-12-26",
+      "licenseOsiApproved": true
+    },
+    {
+      "schemaVersion": "1",
+      "id": "woga",
+      "name": "WoGA",
+      "summary": {
+        "en": "Open source app centre for Linux, Windows and macOS that shows where each program comes from, its licence and known vulnerabilities.",
+        "hu": "Nyílt forráskódú alkalmazásközpont Linuxra, Windowsra és macOS-re, amely megmutatja, honnan jön egy program, mi a licence és van-e ismert sérülékenysége."
+      },
+      "purl": "pkg:github/labzo/woga",
+      "license": {
+        "spdx": "GPL-3.0-or-later",
+        "evidence": "package.json"
+      },
+      "source": {
+        "repository": "https://github.com/Labzo/woga",
+        "ref": "main"
+      },
+      "maintainers": [
+        {
+          "name": "Labant Zoltán László (Moisend)",
+          "url": "https://moisend.eu"
+        }
+      ],
+      "upstream": [],
+      "build": {
+        "system": "github-actions",
+        "workflow": ".github/workflows/desktop.yml",
+        "provenance": "none"
+      },
+      "releases": [],
+      "vulnerabilities": {
+        "source": "OSV",
+        "status": "not-checked",
+        "checkedAt": null
+      },
+      "updatedAt": "2026-12-26",
+      "licenseOsiApproved": true
+    }
+  ]
+}
