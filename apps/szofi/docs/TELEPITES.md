@@ -42,3 +42,5 @@ Csak a gépeden, a Szo-Fi saját webview-tárhelyén (Windows: `%LOCALAPPDATA%\e
 
 ## Béta-kód (első indítás)
 Első indításkor az app béta-kódot kér. Díjmentesen kapod: lépj be a https://moisend.eu/fiok/ oldalon (vagy regisztrálj), és a „Fejlesztői béta” résznél kattints a „Jelentkezem” gombra. Másold be a kódot, és kattints a „Kód megadása” gombra. A kód 30 napig érvényes, internet nélkül is működik.
+
+A béta-kódot csak a hivatalos Moisend-telepítők kérik. Ha a nyílt forráskódból saját magad fordítod az appot (npm run tauri build), az kód nélkül, korlátlanul fut.
