@@ -1,0 +1,36 @@
+{
+  "name": "woga-supply",
+  "version": "0.1.0",
+  "description": "Open software supply-chain metadata for app catalogues: schema, validator, checksum and OSV tools (WoGA Supply)",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "bin": {
+    "woga-supply": "bin/woga-supply.mjs"
+  },
+  "main": "src/index.mjs",
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "validate": "node bin/woga-supply.mjs validate data/*.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Labzo/woga",
+    "directory": "supply"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "packageurl-js": "^2.0.1",
+    "spdx-expression-parse": "^4.0.0",
+    "spdx-license-list": "^6.12.0"
+  }
+}

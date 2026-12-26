@@ -3,10 +3,10 @@
 Pár mezőből kész hirdetés: 3 szövegváltozat és kép Facebook, Instagram, Google display és X méretekben, a márkád színeivel és logójával. **Minden a gépeden készül**, nincs fiók, nincs szerver.
 
 ### Letöltés
-- **Windows 10/11**: `AdGe_0.1.0_x64-setup.exe` (vagy `AdGe_0.1.0_x64_hu-HU.msi`)
-- **Android (arm64)**: `AdGe_0.1.0_android-arm64.apk` – telepítés: lásd TELEPITES.md
-- **Ubuntu / Moisend Zygota**: `AdGe_0.1.0_amd64.deb` (vagy `.AppImage`)
-- **Fedora**: `AdGe-0.1.0-1.x86_64.rpm`
+- **Windows 10/11**: `AdGe_0.2.0_x64-setup.exe` (vagy `AdGe_0.2.0_x64_hu-HU.msi`)
+- **Android (arm64)**: `AdGe_0.2.0_android-arm64.apk` – telepítés: lásd TELEPITES.md
+- **Ubuntu / Moisend Zygota**: `AdGe_0.2.0_amd64.deb` (vagy `.AppImage`)
+- **Fedora**: `AdGe-0.2.0-1.x86_64.rpm`
 
 A béta nincs aláírva, a Windows SmartScreen figyelmeztethet: *További információ → Futtatás mindenképp*.
 

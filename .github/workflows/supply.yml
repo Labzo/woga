@@ -1,0 +1,76 @@
+# WoGA Supply: schema, validator and tools. Tests + validation of every record on each change,
+# and a weekly OSV check of every app's npm and Cargo dependencies (result as a job summary and artifact).
+name: WoGA Supply
+
+on:
+  push:
+    branches: ['**']
+    paths: ['supply/**', 'apps/*/package-lock.json', 'apps/*/src-tauri/Cargo.lock', 'package-lock.json', 'src-tauri/Cargo.lock', '.github/workflows/supply.yml']
+  pull_request:
+    paths: ['supply/**', '.github/workflows/supply.yml']
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: supply
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: supply/package-lock.json
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm test
+      - name: Validate all records (open source licence required)
+        run: node bin/woga-supply.mjs validate --require-osi data/*.json
+      - name: The committed CC0 index (public/supply.json) must match the records
+        run: |
+          node bin/woga-supply.mjs index data/*.json --out ../public/supply.json
+          git diff --exit-code -- ../public/supply.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: woga-supply-index
+          path: public/supply.json
+
+  osv:
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: supply/package-lock.json
+      - run: npm ci
+      - name: OSV check of each app's dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() { # record, then the lock files that exist
+            local rec="$1"; shift
+            local locks=()
+            for f in "$@"; do [ -f "$f" ] && locks+=("$f"); done
+            echo "### $(basename "$rec" .json)" >> "$GITHUB_STEP_SUMMARY"
+            node bin/woga-supply.mjs osv "$rec" "${locks[@]}" --write | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+          check data/woga.json ../package-lock.json ../src-tauri/Cargo.lock
+          for app in szofi adge diasge kolcsonzo; do
+            check "data/$app.json" "../apps/$app/package-lock.json" "../apps/$app/src-tauri/Cargo.lock"
+          done
+          node bin/woga-supply.mjs validate --require-osi data/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: woga-supply-records-osv
+          path: supply/data/*.json

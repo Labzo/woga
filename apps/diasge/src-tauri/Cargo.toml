@@ -1,6 +1,6 @@
 [package]
 name = "diasge"
-version = "0.1.0"
+version = "0.2.0"
 description = "DiAsGe – Digital Assistant Generator"
 authors = ["Labzo"]
 license = "GPL-3.0-or-later"

@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/woga-supply-v1.schema.json",
+  "schemaVersion": "1",
+  "id": "woga",
+  "name": "WoGA",
+  "summary": {
+    "en": "Open source app centre for Linux, Windows and macOS that shows where each program comes from, its licence and known vulnerabilities.",
+    "hu": "Nyílt forráskódú alkalmazásközpont Linuxra, Windowsra és macOS-re, amely megmutatja, honnan jön egy program, mi a licence és van-e ismert sérülékenysége."
+  },
+  "purl": "pkg:github/labzo/woga",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "evidence": "package.json"
+  },
+  "source": {
+    "repository": "https://github.com/Labzo/woga",
+    "ref": "main"
+  },
+  "maintainers": [
+    {
+      "name": "Labant Zoltán László (Moisend)",
+      "url": "https://moisend.eu"
+    }
+  ],
+  "upstream": [],
+  "build": {
+    "system": "github-actions",
+    "workflow": ".github/workflows/desktop.yml",
+    "provenance": "none"
+  },
+  "releases": [],
+  "vulnerabilities": {
+    "source": "OSV",
+    "status": "not-checked",
+    "checkedAt": null
+  },
+  "updatedAt": "2026-12-26"
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/woga-supply-v1.schema.json",
+  "schemaVersion": "1",
+  "id": "diasge",
+  "name": "DiAsGe",
+  "summary": {
+    "en": "Digital assistant generator: a named assistant built from your digital twin, for Claude, ChatGPT, Gemini, or fully on your own computer (Ollama).",
+    "hu": "Digitális asszisztens generátor: digitális ikerből saját nevű asszisztens. Claude-hoz, ChatGPT-hez, Geminihez, vagy teljesen a saját gépeden (Ollama)."
+  },
+  "purl": "pkg:github/labzo/woga#apps/diasge",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "evidence": "apps/diasge/package.json"
+  },
+  "source": {
+    "repository": "https://github.com/Labzo/woga",
+    "path": "apps/diasge",
+    "ref": "main"
+  },
+  "maintainers": [
+    {
+      "name": "Labant Zoltán László (Moisend)",
+      "url": "https://moisend.eu"
+    }
+  ],
+  "upstream": [],
+  "build": {
+    "system": "github-actions",
+    "workflow": ".github/workflows/diasge.yml",
+    "provenance": "none"
+  },
+  "releases": [],
+  "vulnerabilities": {
+    "source": "OSV",
+    "status": "not-checked",
+    "checkedAt": null
+  },
+  "updatedAt": "2026-12-26"
+}

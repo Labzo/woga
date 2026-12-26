@@ -103,11 +103,19 @@ jobs:
       - run: npm ci
       - name: Tauri Android init
         run: npx tauri android init --ci
-      - name: Tauri Android build (debug-aláírt APK, közvetlenül telepíthető)
-        run: npx tauri android build --apk --debug --target aarch64
+      - name: Tauri Android build (release, kicsi APK)
+        run: npx tauri android build --apk --target aarch64
+      - name: APK aláírása (béta-kulcs, futásonként generált)
+        run: |
+          bt=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          u=$(find src-tauri/gen/android/app/build/outputs/apk -name '*release*.apk' | head -1)
+          keytool -genkeypair -noprompt -keystore beta.jks -storepass moisendbeta -keypass moisendbeta -alias beta -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Moisend fejlesztoi beta"
+          "$bt/zipalign" -f -p 16 "$u" aligned.apk
+          "$bt/apksigner" sign --ks beta.jks --ks-pass pass:moisendbeta --out signed.apk aligned.apk
+          "$bt/apksigner" verify signed.apk
       - name: APK átnevezése
         run: |
-          f=$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          f=signed.apk
           v=$(node -p "require('./package.json').version")
           cp "$f" "Szo-Fi_${v}_android-arm64.apk"
       - uses: actions/upload-artifact@v4
@@ -115,6 +123,55 @@ jobs:
           name: szofi-android-arm64
           path: apps/szofi/Szo-Fi_*_android-arm64.apk
           if-no-files-found: error
+
+  supply:
+    # SHA-256 of every installer, written into the WoGA Supply record of this build (artifact, not committed).
+    needs: [build, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: supply/package-lock.json
+      - run: npm ci
+        working-directory: supply
+      - name: Build provenance (Sigstore, verify with gh attestation verify <file> --repo Labzo/woga)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            out/**/*.deb
+            out/**/*.rpm
+            out/**/*.AppImage
+            out/**/*.exe
+            out/**/*.msi
+            out/**/*.apk
+      - name: SHA256SUMS and supply record
+        run: |
+          set -euo pipefail
+          mkdir -p supply-out
+          mapfile -t files < <(find out -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.exe' -o -name '*.msi' -o -name '*.apk' \) | sort)
+          node supply/bin/woga-supply.mjs checksum "${files[@]}" | tee supply-out/SHA256SUMS
+          cp supply/data/szofi.json supply-out/szofi.json
+          v=$(node -p "require('./apps/szofi/package.json').version")
+          node supply/bin/woga-supply.mjs add-artifacts supply-out/szofi.json "$v" developer-beta "${files[@]}" --provenance=github-attestation
+          node supply/bin/woga-supply.mjs validate --require-osi supply-out/szofi.json
+          node supply/bin/woga-supply.mjs verify supply-out/szofi.json "$v" "${files[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: szofi-supply
+          path: supply-out/
 
   release:
     if: (github.event_name == 'release' && startsWith(github.ref, 'refs/tags/szofi-v')) || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'szofi-v'))

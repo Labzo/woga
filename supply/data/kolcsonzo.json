@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/woga-supply-v1.schema.json",
+  "schemaVersion": "1",
+  "id": "kolcsonzo",
+  "name": "Kölcsönző",
+  "summary": {
+    "en": "Universal lending manager: books, devices, tools, e-books, licences, anything you lend. Due dates, overdue alerts, QR labels. Your data stays on your computer.",
+    "hu": "Univerzális kölcsönzéskezelő: könyv, eszköz, szerszám, e-könyv, licenc, bármi, amit kölcsönadsz. Határidők, késések, QR-címkék. Az adataid a saját gépeden maradnak."
+  },
+  "purl": "pkg:github/labzo/woga#apps/kolcsonzo",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "evidence": "apps/kolcsonzo/package.json"
+  },
+  "source": {
+    "repository": "https://github.com/Labzo/woga",
+    "path": "apps/kolcsonzo",
+    "ref": "main"
+  },
+  "maintainers": [
+    {
+      "name": "Labant Zoltán László (Moisend)",
+      "url": "https://moisend.eu"
+    }
+  ],
+  "upstream": [],
+  "build": {
+    "system": "github-actions",
+    "workflow": ".github/workflows/kolcsonzo.yml",
+    "provenance": "none"
+  },
+  "releases": [],
+  "vulnerabilities": {
+    "source": "OSV",
+    "status": "not-checked",
+    "checkedAt": null
+  },
+  "updatedAt": "2026-12-26"
+}
