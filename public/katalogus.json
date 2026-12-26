@@ -1,6 +1,6 @@
 {
   "$schema_version": "0.2",
-  "updated": "2026-10-31",
+  "updated": "2026-12-24",
   "frame": {
     "id": "woga",
     "name": "WoGA (Wo&Ga)",
@@ -28,12 +28,12 @@
       "id": "diasge",
       "name": "DiAsGe",
       "kind": "workstation",
-      "status": "soon",
-      "run": "server",
+      "status": "dev",
+      "run": "desktop",
       "icon": "ikonok/app/diasge_sotet.svg",
       "summary": {
-        "hu": "Digitális asszisztens generátor: digitális ikerből saját nevű asszisztens, a szerveren.",
-        "en": "Digital assistant generator: a named assistant built from a digital twin, on your own server."
+        "hu": "Digitális asszisztens generátor: digitális ikerből saját nevű asszisztens. Claude-hoz, ChatGPT-hez, Geminihez, vagy teljesen a saját gépeden (Ollama).",
+        "en": "Digital assistant generator: a named assistant built from your digital twin, for Claude, ChatGPT, Gemini, or fully on your own computer (Ollama)."
       },
       "license": "GPL-3.0",
       "url": null,
@@ -60,12 +60,28 @@
       "id": "adge",
       "name": "AdGe",
       "kind": "workstation",
-      "status": "soon",
+      "status": "dev",
       "run": "desktop",
       "icon": "ikonok/app/adge_sotet.svg",
       "summary": {
         "hu": "Hirdetés generátor bárkinek: szöveg és kép.",
         "en": "Ad generator for anyone: text and images."
+      },
+      "license": "GPL-3.0",
+      "url": null,
+      "inviteHash": null
+    },
+    {
+      "order": 5,
+      "id": "szofi",
+      "name": "Szo-Fi",
+      "kind": "workstation",
+      "status": "dev",
+      "run": "desktop",
+      "icon": "ikonok/app/szofi_sotet.svg",
+      "summary": {
+        "hu": "Szolgáltatásfigyelő: internet, mobil, streaming, felhő, minden havidíjas szolgáltatásod egy helyen. Az adataid a saját gépeden maradnak.",
+        "en": "Digital Services Monitor: internet, mobile, streaming, cloud, all your recurring services in one place. Your data stays on your computer."
       },
       "license": "GPL-3.0",
       "url": null,
