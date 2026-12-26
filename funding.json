@@ -16,7 +16,7 @@
         {
             "guid": "woga",
             "name": "WoGA (Workstation & Gaming app center)",
-            "description": "A free, open-source, cross-platform app center (HU/EN). One catalogue file lists the apps; WoGA installs, updates and launches them on Linux, Windows and macOS without accounts, ads or tracking. Planned: Tauri 2 desktop packages built by GitHub Actions and full offline use.",
+            "description": "A free, open-source, cross-platform app center (HU/EN) built on Tauri 2. One open JSON catalogue lists the apps; WoGA installs, updates and launches them without accounts, ads or tracking. The repository also hosts WoGA's own GPL apps: Szo-Fi (recurring-services monitor, data stays local), AdGe (ad text and image generator), DiAsGe (digital assistant generator, also fully local via Ollama) and Kölcsönző (rental manager). Installers for Windows, Linux and Android are built by GitHub Actions.",
             "webpageUrl": {
                 "url": "https://github.com/Labzo/woga"
             },
@@ -30,6 +30,8 @@
                 "app-store",
                 "desktop",
                 "linux",
+                "windows",
+                "android",
                 "tauri",
                 "package-manager",
                 "open-source"
