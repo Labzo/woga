@@ -124,6 +124,41 @@ jobs:
           path: apps/adge/AdGe_*_android-arm64.apk
           if-no-files-found: error
 
+  supply:
+    # SHA-256 of every installer, written into the WoGA Supply record of this build (artifact, not committed).
+    needs: [build, android]
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: supply/package-lock.json
+      - run: npm ci
+        working-directory: supply
+      - name: SHA256SUMS and supply record
+        run: |
+          set -euo pipefail
+          mkdir -p supply-out
+          mapfile -t files < <(find out -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.exe' -o -name '*.msi' -o -name '*.apk' \) | sort)
+          node supply/bin/woga-supply.mjs checksum "${files[@]}" | tee supply-out/SHA256SUMS
+          cp supply/data/adge.json supply-out/adge.json
+          v=$(node -p "require('./apps/adge/package.json').version")
+          node supply/bin/woga-supply.mjs add-artifacts supply-out/adge.json "$v" developer-beta "${files[@]}"
+          node supply/bin/woga-supply.mjs validate --require-osi supply-out/adge.json
+          node supply/bin/woga-supply.mjs verify supply-out/adge.json "$v" "${files[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adge-supply
+          path: supply-out/
+
   release:
     if: (github.event_name == 'release' && startsWith(github.ref, 'refs/tags/adge-v')) || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'adge-v'))
     needs: [build, android]

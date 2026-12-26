@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/woga-supply-v1.schema.json",
+  "schemaVersion": "1",
+  "id": "szofi",
+  "name": "Szo-Fi",
+  "summary": {
+    "en": "Digital Services Monitor: internet, mobile, streaming, cloud, all your recurring services in one place. Your data stays on your computer.",
+    "hu": "Szolgáltatásfigyelő: internet, mobil, streaming, felhő, minden havidíjas szolgáltatásod egy helyen. Az adataid a saját gépeden maradnak."
+  },
+  "purl": "pkg:github/labzo/woga#apps/szofi",
+  "license": {
+    "spdx": "GPL-3.0-or-later",
+    "evidence": "apps/szofi/package.json"
+  },
+  "source": {
+    "repository": "https://github.com/Labzo/woga",
+    "path": "apps/szofi",
+    "ref": "main"
+  },
+  "maintainers": [
+    {
+      "name": "Labant Zoltán László (Moisend)",
+      "url": "https://moisend.eu"
+    }
+  ],
+  "upstream": [],
+  "build": {
+    "system": "github-actions",
+    "workflow": ".github/workflows/szofi.yml",
+    "provenance": "none"
+  },
+  "releases": [],
+  "vulnerabilities": {
+    "source": "OSV",
+    "status": "not-checked",
+    "checkedAt": null
+  },
+  "updatedAt": "2026-12-26"
+}

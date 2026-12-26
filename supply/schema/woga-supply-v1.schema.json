@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Labzo/woga/main/supply/schema/woga-supply-v1.schema.json",
+  "title": "WoGA Supply record v1",
+  "description": "Supply-chain metadata for one application in an app catalogue: origin, licence, release artifacts with checksums and signatures, build provenance and known vulnerabilities. Unknown values are stated explicitly, never guessed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "license", "source", "releases", "vulnerabilities", "updatedAt"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "1" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$", "description": "Stable identifier inside the catalogue." },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "summary": { "$ref": "#/$defs/i18nText" },
+    "purl": { "type": "string", "pattern": "^pkg:", "description": "Package URL (https://github.com/package-url/purl-spec) of the source package." },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx", "evidence"],
+      "properties": {
+        "spdx": { "type": "string", "minLength": 1, "description": "SPDX license expression, e.g. GPL-3.0-or-later or MIT OR Apache-2.0." },
+        "evidence": { "type": "string", "minLength": 1, "description": "Where the licence was read from: a file path in the source repository or a URL." }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository"],
+      "properties": {
+        "repository": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "path": { "type": "string", "description": "Sub-directory of the repository, for monorepos." },
+        "ref": { "type": "string", "description": "Branch, tag or commit the metadata describes." }
+      }
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "upstream": {
+      "description": "Projects this application is based on or derived from, with their licence.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "repository", "license", "relation"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "repository": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "license": { "type": "string", "minLength": 1, "description": "SPDX license expression of the upstream project." },
+          "relation": { "enum": ["fork", "derived-from", "inspired-by", "bundles"] }
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system", "provenance"],
+      "properties": {
+        "system": { "enum": ["github-actions", "local", "unknown"] },
+        "workflow": { "type": "string", "description": "Path of the CI workflow file in the repository." },
+        "provenance": { "enum": ["none", "github-attestation", "slsa-l1", "slsa-l2", "slsa-l3"], "description": "Strongest build provenance available for the artifacts. 'none' is a valid, honest value." }
+      }
+    },
+    "releases": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/release" }
+    },
+    "vulnerabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "status", "checkedAt"],
+      "properties": {
+        "source": { "const": "OSV" },
+        "scope": { "type": "array", "items": { "enum": ["npm", "crates.io"] }, "description": "Dependency ecosystems that were checked." },
+        "status": { "enum": ["not-checked", "no-known", "known"], "description": "'no-known' means no known OSV entry at checkedAt, not that the software is safe." },
+        "checkedAt": { "type": ["string", "null"], "format": "date-time" },
+        "packagesChecked": { "type": "integer", "minimum": 0 },
+        "ids": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+      }
+    },
+    "updatedAt": { "type": "string", "format": "date" }
+  },
+  "$defs": {
+    "i18nText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en"],
+      "properties": { "en": { "type": "string", "minLength": 1 }, "hu": { "type": "string", "minLength": 1 } }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "channel", "artifacts"],
+      "properties": {
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$" },
+        "channel": { "enum": ["developer-beta", "beta", "stable"] },
+        "date": { "type": ["string", "null"], "format": "date" },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "format", "file", "sha256", "signature"],
+      "properties": {
+        "platform": { "enum": ["linux-x64", "linux-arm64", "windows-x64", "macos-arm64", "macos-x64", "android-arm64", "web"] },
+        "format": { "enum": ["deb", "rpm", "appimage", "flatpak", "exe", "msi", "dmg", "apk", "zip", "tar.gz"] },
+        "file": { "type": "string", "minLength": 1, "pattern": "^[^/\\\\]+$" },
+        "url": { "type": ["string", "null"], "format": "uri", "pattern": "^https://" },
+        "size": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$", "description": "Lower-case hex SHA-256 of the file. null = not yet recorded." },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method"],
+          "properties": {
+            "method": { "enum": ["none", "minisign", "gpg", "sigstore", "authenticode", "apple-notarized"] },
+            "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+            "publicKey": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}
