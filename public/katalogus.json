@@ -1,6 +1,6 @@
 {
   "$schema_version": "0.2",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "frame": {
     "id": "woga",
     "name": "WoGA (Wo&Ga)",
@@ -21,7 +21,8 @@
       },
       "license": "AGPL-3.0 + CC BY-NC-SA",
       "url": null,
-      "inviteHash": null
+      "inviteHash": null,
+      "beta": true
     },
     {
       "order": 2,
@@ -37,7 +38,8 @@
       },
       "license": "GPL-3.0",
       "url": null,
-      "inviteHash": null
+      "inviteHash": null,
+      "beta": true
     },
     {
       "order": 3,
@@ -69,7 +71,8 @@
       },
       "license": "GPL-3.0",
       "url": null,
-      "inviteHash": null
+      "inviteHash": null,
+      "beta": true
     },
     {
       "order": 5,
@@ -82,6 +85,23 @@
       "summary": {
         "hu": "Szolgáltatásfigyelő: internet, mobil, streaming, felhő, minden havidíjas szolgáltatásod egy helyen. Az adataid a saját gépeden maradnak.",
         "en": "Digital Services Monitor: internet, mobile, streaming, cloud, all your recurring services in one place. Your data stays on your computer."
+      },
+      "license": "GPL-3.0",
+      "url": null,
+      "inviteHash": null,
+      "beta": true
+    },
+    {
+      "order": 6,
+      "id": "kolcsonzo",
+      "name": "Kölcsönző",
+      "kind": "workstation",
+      "status": "dev",
+      "run": "desktop",
+      "icon": "ikonok/app/kolcsonzo_sotet.svg",
+      "summary": {
+        "hu": "Univerzális kölcsönzéskezelő: könyv, eszköz, szerszám, e-könyv, licenc, bármi, amit kölcsönadsz. Határidők, késések, QR-címkék. Az adataid a saját gépeden maradnak.",
+        "en": "Universal lending manager: books, devices, tools, e-books, licences, anything you lend. Due dates, overdue alerts, QR labels. Your data stays on your computer."
       },
       "license": "GPL-3.0",
       "url": null,

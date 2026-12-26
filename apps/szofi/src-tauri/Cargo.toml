@@ -1,6 +1,6 @@
 [package]
 name = "szofi"
-version = "0.1.0"
+version = "0.2.0"
 description = "Szo-Fi (Szolgáltatásfigyelő) – Digital Services Monitor"
 authors = ["Labzo"]
 license = "GPL-3.0-or-later"
