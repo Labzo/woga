@@ -12,7 +12,7 @@ const USAGE = `usage:
   woga-supply checksum <file>...                     print SHA256SUMS lines
   woga-supply apply-sums <record.json> <version> <SHA256SUMS>
   woga-supply verify <record.json> <version> <file>...
-  woga-supply add-artifacts <record.json> <version> <channel> <file>... [--url-base=<https://...>]
+  woga-supply add-artifacts <record.json> <version> <channel> <file>... [--url-base=<https://...>] [--provenance=<level>]
   woga-supply osv <record.json> <lockfile>... [--write]
   woga-supply index <record.json>... --out <index.json>`;
 
@@ -58,6 +58,8 @@ async function main(argv) {
       const [recPath, version, channel, ...files] = args;
       const rec = readJson(recPath);
       const added = await addArtifacts(rec, { version, channel, date: new Date().toISOString().slice(0, 10), urlBase: opt('url-base') }, files);
+      const prov = opt('provenance');
+      if (prov) rec.build = { ...(rec.build || { system: 'github-actions' }), provenance: prov };
       const f = validateRecord(rec);
       if (hasErrors(f)) { for (const x of f) console.log(`${recPath}: ${x.level}: ${x.path} ${x.message}`); return 1; }
       writeJson(recPath, rec);

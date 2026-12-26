@@ -2,7 +2,7 @@
 
 Open supply-chain metadata for app catalogues. For each application it records **where it comes from, under which licence, how it was built, the SHA-256 of every installer and whether its dependencies have known vulnerabilities**, in a small JSON format that any app centre can reuse. WoGA is its first user: the app details show this data in plain language ("Origin and security").
 
-Status: **v0.1, developer preview.** The format and tools work and are tested; signatures, build provenance and published open source releases are not there yet, and the records say so.
+Status: **v0.1, developer preview.** The format and tools work and are tested. CI builds get a Sigstore build-provenance attestation; detached signatures and published open source releases are not there yet, and the records say so.
 
 ## Principles
 
@@ -34,7 +34,7 @@ Exit codes: 0 ok, 1 check failed, 2 usage error.
 ## CI
 
 - `.github/workflows/supply.yml`: tests, `npm audit`, validation of every record, check that the committed index matches, and a weekly OSV run over the npm and Cargo dependencies of every app (job summary + artifact).
-- Each app workflow has a `supply` job that hashes every installer of the build and writes a validated record (`<app>-supply` artifact).
+- Each app workflow has a `supply` job that hashes every installer of the build, creates a Sigstore build-provenance attestation for it with GitHub Actions (check it with `gh attestation verify <file> --repo Labzo/woga`), and writes a validated record (`<app>-supply` artifact).
 
 ## Tests
 
