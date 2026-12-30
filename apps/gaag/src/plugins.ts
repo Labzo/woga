@@ -1,6 +1,6 @@
 // Ga-Ag bővítmények (pluginok). Az alap Ga-Ag minden játékkal megy (képernyőkép + egér/billentyű);
 // bővítmény csak ott kell, ahol a játék többet kíván: saját adatforrás (telemetria, pályaadat),
-// saját parancsok a Claude-nak, gyors helyi vezérlő, játékspecifikus tudás (KRESZ, vasúti jelzők).
+// saját parancsok a Ga-Ag gondolkodó motorjának, gyors helyi vezérlő, játékspecifikus tudás (KRESZ, vasúti jelzők).
 // Leírás és minta: docs/BOVITMENYEK.md
 import type Anthropic from '@anthropic-ai/sdk';
 import type { Lang, RunConfig } from './agent.ts';

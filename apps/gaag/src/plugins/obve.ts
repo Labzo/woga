@@ -1,5 +1,5 @@
 // openBVE-bővítmény: a Ga-Ag openBVE-híd (bovitmenyek/openbve, GaagObve.dll) vezeti a vonatot képkockánként,
-// a Claude irányít: célsebesség, indulás, megállás, vészfék, átvétel/átadás. Csak 127.0.0.1:47800.
+// a Ga-Ag irányít: célsebesség, indulás, megállás, vészfék, átvétel/átadás. Csak 127.0.0.1:47800.
 import type { GaagPlugin, PluginTool } from '../plugins.ts';
 
 export const OBVE_URL = 'http://127.0.0.1:47800';
@@ -45,8 +45,8 @@ export function obvePlugin(f: Fetch = (u, i) => fetch(u, i)): GaagPlugin {
     id: 'openbve',
     name: { hu: 'openBVE (vonat)', en: 'openBVE (train)' },
     about: {
-      hu: 'A Ga-Ag openBVE-híd (vonat-bővítmény) vezeti a vonatot: jelzőnél és állomáson magától áll meg, ajtót nyit-zár. A Claude a sebességet és a menetet irányítja. Telepítés: docs/OPENBVE.md',
-      en: 'The Ga-Ag openBVE bridge (train plugin) drives: it stops by itself at red signals and stations and works the doors. Claude sets speed and manages the run. Setup: docs/OPENBVE.md',
+      hu: 'A Ga-Ag openBVE-híd (vonat-bővítmény) vezeti a vonatot: jelzőnél és állomáson magától áll meg, ajtót nyit-zár. A Ga-Ag a sebességet és a menetet irányítja. Telepítés: docs/OPENBVE.md',
+      en: 'The Ga-Ag openBVE bridge (train plugin) drives: it stops by itself at red signals and stations and works the doors. Ga-Ag sets speed and manages the run. Setup: docs/OPENBVE.md',
     },
     computer: true,
     tools,
