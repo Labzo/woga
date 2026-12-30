@@ -8,6 +8,7 @@
 ## Linux
 - `.deb` (Ubuntu, Debian, Mint, Pop!_OS): `sudo apt install ./Ga-Ag_0.1.0_amd64.deb`
 - `.rpm` (Fedora): `sudo dnf install ./Ga-Ag-0.1.0-1.x86_64.rpm`
+- Ubuntu 24.04 vagy újabb alap kell (Pop!_OS 24.04, Mint 22, Debian 13, Fedora 40+): a képernyőkép-könyvtár újabb PipeWire-t igényel.
 - X11-munkamenet ajánlott. Waylandon a képernyőkép engedélyt kér, a bemenet-szimuláció korlátozott lehet.
 
 ## Ami még kell
