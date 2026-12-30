@@ -19,6 +19,6 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
-    "@tauri-apps/api": "^2.13.0"
+    "@tauri-apps/api": "~2.12.0"
   }
 }
