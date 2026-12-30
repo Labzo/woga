@@ -1,6 +1,6 @@
 # WoGA (Wo&Ga) – Workstation & Gaming app center
 
-Teljesen ingyenes, nyílt forrású app center, amely bárhol fut. Ebből települnek és indulnak a WoGA appjai, sorrendben: ENRO, DiAsGe, AERO, AdGe.
+Teljesen ingyenes, nyílt forrású app center, amely bárhol fut. Ebből települnek és indulnak a WoGA appjai, sorrendben: ENRO, DiAsGe, AERO, AdGe, Szo-Fi, Ga-Ag.
 
 ## Állapotszínek
 - zöld (`open`): elkészült és nyílt
