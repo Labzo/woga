@@ -4,6 +4,7 @@
 // Leírás és minta: docs/BOVITMENYEK.md
 import type Anthropic from '@anthropic-ai/sdk';
 import type { Lang, RunConfig } from './agent.ts';
+import { obvePlugin } from './plugins/obve.ts';
 
 export interface PluginTool {
   /** A Claude-nak adott eszköz (strict JSON-séma). A név egyedi legyen, pl. „obve_fek”. */
@@ -43,7 +44,7 @@ export const GENERIC: GaagPlugin = {
 };
 
 /** A telepített bővítmények. Új bővítmény: fájl a src/plugins/ alá, és ide egy sor. */
-export const PLUGINS: GaagPlugin[] = [GENERIC];
+export const PLUGINS: GaagPlugin[] = [GENERIC, obvePlugin()];
 
 export function pluginById(id: string | undefined): GaagPlugin {
   return PLUGINS.find((p) => p.id === id) ?? GENERIC;

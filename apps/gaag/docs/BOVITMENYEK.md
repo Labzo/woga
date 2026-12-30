@@ -26,7 +26,7 @@ Szabályok:
 
 ## Tervezett bővítmények
 
-1. **openBVE (vonat)** – pályafájl (állomások, megállási pontok, sebességkorlátok, jelzők) előre beolvasva, a vonat adatai és vezérlése az openBVE bővítményfelületén át. Nincs kormányzás: gyorsítás, fékezés, pontos megállás, ajtó. *A felület részleteit megvalósítás előtt ellenőrizni kell.*
+1. **openBVE (vonat)** – KÉSZ (v0.2): `bovitmenyek/openbve` (GaagObve.dll, a vonatban futó híd + gyors vezérlő) és `src/plugins/obve.ts`. Leírás: [OPENBVE.md](OPENBVE.md).
 2. **ETS2 / ATS (kamion)** – ETS2LA-ra épül (sávtartás, előtte haladó jármű), mellé SCS telemetria (sebesség, korlát, navigáció) és pályaadat (ts-map, MIT). A Claude: fuvarválasztás, útvonal, kereszteződés, lámpa, pihenő, tankolás, büntetésnapló. *Az ETS2LA licencét átvétel előtt ellenőrizni kell.*
 3. **Android (telefonos játék)** – a Ga-Ag a PC-n fut, a telefon ADB-n (USB vagy Wi-Fi) adja a képet és kapja az érintést; az OBS a PC-n rögzít. *Ellenőrizendő.*
 

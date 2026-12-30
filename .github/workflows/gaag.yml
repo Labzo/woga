@@ -75,6 +75,29 @@ jobs:
             apps/gaag/src-tauri/target/release/bundle/msi/*.msi
           if-no-files-found: error
 
+  openbve:
+    # Ga-Ag openBVE-híd (vonat-bővítmény, .NET Framework 4.8 DLL) + a gyors helyi vezérlő szimulációs tesztje.
+    name: openbve-hid
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/gaag/bovitmenyek/openbve
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Vezérlő-teszt (vonatmodell)
+        run: dotnet run --project test/ControllerTest.csproj
+      - name: OpenBveApi fordítási referencia
+        run: ./api-stub.sh
+      - name: GaagObve.dll
+        run: dotnet build GaagObve.csproj -c Release -o out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gaag-openbve-hid
+          path: apps/gaag/bovitmenyek/openbve/out/GaagObve.dll
+
   release:
     if: (github.event_name == 'release' && startsWith(github.ref, 'refs/tags/gaag-v')) || (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'gaag-v'))
     needs: [build]
