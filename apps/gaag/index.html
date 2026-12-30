@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ga-Ag</title>
+  <link rel="icon" href="gaag.svg" />
+</head>
+<body>
+  <header class="top">
+    <img class="mark" src="gaag.svg" alt="" />
+    <div class="brand"><h1>Ga-Ag</h1><p data-t="tagline"></p></div>
+    <button class="lang" id="lang" type="button"></button>
+  </header>
+  <p class="local" data-t="warn"></p>
+  <main class="cols">
+    <div class="stack">
+      <section id="settings" class="card"></section>
+      <section id="game" class="card"></section>
+    </div>
+    <div class="stack">
+      <section id="run" class="card"></section>
+      <p class="msg" id="msg" role="status"></p>
+      <section class="card"><h2 data-t="log"></h2><div id="log" class="log" aria-live="polite"></div></section>
+      <section id="notes" class="card"></section>
+    </div>
+  </main>
+  <footer data-t="footer"></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

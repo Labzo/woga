@@ -1,6 +1,6 @@
 {
   "$schema_version": "0.2",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "frame": {
     "id": "woga",
     "name": "WoGA (Wo&Ga)",
@@ -82,6 +82,22 @@
       "summary": {
         "hu": "Szolgáltatásfigyelő: internet, mobil, streaming, felhő, minden havidíjas szolgáltatásod egy helyen. Az adataid a saját gépeden maradnak.",
         "en": "Digital Services Monitor: internet, mobile, streaming, cloud, all your recurring services in one place. Your data stays on your computer."
+      },
+      "license": "GPL-3.0",
+      "url": null,
+      "inviteHash": null
+    },
+    {
+      "order": 6,
+      "id": "gaag",
+      "name": "Ga-Ag",
+      "kind": "gaming",
+      "status": "dev",
+      "run": "desktop",
+      "icon": "ikonok/app/gaag_sotet.svg",
+      "summary": {
+        "hu": "Gamer-Agent (Játékos Ügynök): AI-ügynök, amely végigjátssza helyetted a megvásárolt egyjátékos játékot, hogy OBS-szel felvehesd a történetet.",
+        "en": "Gamer-Agent: an AI agent that plays through a single-player game you own, so you can record the story with OBS."
       },
       "license": "GPL-3.0",
       "url": null,
