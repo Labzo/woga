@@ -8,6 +8,7 @@ const hu = {
   effortOpt: { low: 'Gyors (low)', medium: 'Normál (medium)', high: 'Alapos (high)' },
   modelOpt: { 'claude-opus-5-6': 'Claude Opus 5.6 (legjobb)', 'claude-sonnet-5-6': 'Claude Sonnet 5.6 (olcsóbb)', 'claude-haiku-5-5': 'Claude Haiku 5.5 (legolcsóbb, gyengébb)' },
   obsUrl: 'OBS WebSocket címe', obsPass: 'OBS WebSocket jelszó', obsAuto: 'Felvétel automatikus indítása és leállítása', obsTest: 'OBS-kapcsolat próba', obsOk: 'OBS: kapcsolat rendben.',
+  plugin: 'Bővítmény (mód)',
   gName: 'Játék neve', gKind: 'Típus', gKindOpt: { pc: 'PC-s játék', browser: 'Böngészős játék' },
   gNotes: 'Tudnivalók a játékról (irányítás, mit akarsz látni, hol tartasz)', gNotesPh: 'pl. WASD mozgás, E = beszélgetés. A fő történetszálat kérem, mellékküldetések nélkül.',
   gSave: 'Menthet a játékban (fejezetenként)', gSolo: 'Megerősítem: egyjátékos, offline játék, és megvásároltam.',
@@ -18,7 +19,7 @@ const hu = {
   errKey: 'Add meg az API-kulcsot.', errSolo: 'Pipáld be, hogy egyjátékos, offline játékról van szó.', errName: 'Add meg a játék nevét.',
   end: { kesz: '✅ Kész', elakadtam: '🧱 Elakadt', veszely: '⛔ Tiltott dolgot kért a játék, megállt', leallitva: '■ Leállítva', keret: '💰 Elérte a költségkeretet', lepesek: '🔢 Elérte a lépésszámot', hiba: '❗ Hiba', elutasitas: '🚫 A modell elutasította' } as Record<EndReason, string>,
   log: 'Napló', web: 'Böngészőben nem működik: a Ga-Ag asztali app (Windows / Linux).',
-  footer: 'Ga-Ag v0.1 fejlesztői béta · a WoGA app centerhez · Moisend · GPL-3.0',
+  footer: 'Ga-Ag v0.2 fejlesztői béta · a WoGA app centerhez · Moisend · GPL-3.0',
   langButton: 'EN',
 };
 type Dict = typeof hu;
@@ -31,6 +32,7 @@ const en: Dict = {
   effortOpt: { low: 'Fast (low)', medium: 'Normal (medium)', high: 'Thorough (high)' },
   modelOpt: { 'claude-opus-5-6': 'Claude Opus 5.6 (best)', 'claude-sonnet-5-6': 'Claude Sonnet 5.6 (cheaper)', 'claude-haiku-5-5': 'Claude Haiku 5.5 (cheapest, weaker)' },
   obsUrl: 'OBS WebSocket address', obsPass: 'OBS WebSocket password', obsAuto: 'Start and stop recording automatically', obsTest: 'Test OBS connection', obsOk: 'OBS: connected.',
+  plugin: 'Plugin (mode)',
   gName: 'Game name', gKind: 'Type', gKindOpt: { pc: 'PC game', browser: 'Browser game' },
   gNotes: 'Notes about the game (controls, what you want to see, where you are)', gNotesPh: 'e.g. WASD to move, E to talk. Main story only, no side quests.',
   gSave: 'May save in the game (each chapter)', gSolo: 'I confirm: single-player, offline game, and I own it.',
@@ -41,7 +43,7 @@ const en: Dict = {
   errKey: 'Enter the API key.', errSolo: 'Tick the box: this is a single-player, offline game.', errName: 'Enter the game name.',
   end: { kesz: '✅ Finished', elakadtam: '🧱 Stuck', veszely: '⛔ The game asked for something forbidden, stopped', leallitva: '■ Stopped', keret: '💰 Cost limit reached', lepesek: '🔢 Step limit reached', hiba: '❗ Error', elutasitas: '🚫 The model declined' },
   log: 'Log', web: 'Does not work in a browser: Ga-Ag is a desktop app (Windows / Linux).',
-  footer: 'Ga-Ag v0.1 developer beta · for the WoGA app center · Moisend · GPL-3.0',
+  footer: 'Ga-Ag v0.2 developer beta · for the WoGA app center · Moisend · GPL-3.0',
   langButton: 'HU',
 };
 export const DICT: Record<Lang, Dict> = { hu, en };

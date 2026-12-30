@@ -1,6 +1,6 @@
 [package]
 name = "gaag"
-version = "0.1.0"
+version = "0.2.0"
 description = "Ga-Ag – Gamer-Agent (Játékos Ügynök)"
 authors = ["Labzo"]
 license = "GPL-3.0-or-later"

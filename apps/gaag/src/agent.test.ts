@@ -81,3 +81,40 @@ test('rendszerprompt: tiltások és nyelv', () => {
   assert.match(p, /US English/);
   assert.match(p, /Never skip cutscenes/);
 });
+
+test('bővítmény: saját eszköz, állapot, prompt, indítás és leállítás', async () => {
+  const calls: string[] = [];
+  const plugin = {
+    id: 'proba', name: { hu: 'P', en: 'P' }, about: { hu: '', en: '' }, computer: false,
+    prompt: () => 'Brake before red signals.',
+    tools: [{
+      def: { name: 'fek', description: 'Brake.', input_schema: { type: 'object' as const, properties: { szint: { type: 'number' } }, required: ['szint'], additionalProperties: false }, strict: true },
+      run: async (i: unknown) => { calls.push(`fek ${(i as { szint: number }).szint}`); return 'fékezve'; },
+    }],
+    start: async () => { calls.push('start'); },
+    status: async () => 'v=40 km/h, korlát 60',
+    stop: async () => { calls.push('stop'); },
+  };
+  const { d, reqs } = deps([
+    msg([tu('a', 'fek', { szint: 3 }, false)]),
+    msg([tu('b', 'megallas', { ok: 'kesz', uzenet: '' }, false)]),
+  ]);
+  const r = await play({ ...cfg, turnsPerEpisode: 10 }, d, plugin);
+  assert.equal(r.reason, 'kesz');
+  assert.deepEqual(calls, ['start', 'fek 3', 'stop']);
+  assert.ok(!reqs[0].tools.some((t: any) => t.type === 'computer_toolset_20260801'));
+  assert.ok(reqs[0].tools.some((t: any) => t.name === 'fek'));
+  assert.match(reqs[0].system, /plugin "proba"[\s\S]*Brake before red/);
+  const last = reqs[1].messages.at(-1).content;
+  assert.equal(last[0].content, 'fékezve');
+  assert.match(last[1].text, /proba status[\s\S]*korlát 60/);
+});
+
+test('bővítmény: foglalt eszköznév és indítási hiba', async () => {
+  const bad = { id: 'x', name: { hu: '', en: '' }, about: { hu: '', en: '' }, tools: [{ def: { name: 'naplo', description: '', input_schema: { type: 'object' as const } }, run: async () => '' }] };
+  await assert.rejects(play(cfg, deps([]).d, bad), /taken/);
+  const fail = { id: 'y', name: { hu: '', en: '' }, about: { hu: '', en: '' }, start: async () => { throw new Error('nincs kapcsolat'); } };
+  const r = await play(cfg, deps([]).d, fail);
+  assert.equal(r.reason, 'hiba');
+  assert.match(r.text, /nincs kapcsolat/);
+});

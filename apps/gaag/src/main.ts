@@ -6,6 +6,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { DICT } from './i18n';
 import { play, type Effort, type Lang, type LogEvent, type ModelId, type RunConfig, type Shot } from './agent';
 import { Obs } from './obs';
+import { PLUGINS, pluginById } from './plugins';
 
 const KEY = 'gaag-v1';
 const UI_LANG = 'gaag-lang';
@@ -15,6 +16,8 @@ interface Saved {
   apiKey: string; model: ModelId; effort: Effort; maxEdge: number;
   obsUrl: string; obsPass: string; obsAuto: boolean;
   gName: string; gKind: 'pc' | 'browser'; gNotes: string; gSave: boolean;
+  /** bővítmény azonosítója (plugins.ts) */
+  plugin: string;
   readPause: number; maxTurns: number; budget: number; perEpisode: number;
   /** játéknév → ügynök-jegyzet */
   notes: Record<string, string>;
@@ -22,7 +25,7 @@ interface Saved {
 const DEF: Saved = {
   apiKey: '', model: 'claude-opus-5-6', effort: 'medium', maxEdge: 1366,
   obsUrl: 'ws://127.0.0.1:4455', obsPass: '', obsAuto: true,
-  gName: '', gKind: 'pc', gNotes: '', gSave: true,
+  gName: '', gKind: 'pc', gNotes: '', gSave: true, plugin: 'altalanos',
   readPause: 3, maxTurns: 300, budget: 5, perEpisode: 25, notes: {},
 };
 
@@ -43,6 +46,7 @@ function load(): Saved {
     if (!['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5'].includes(x.model)) x.model = DEF.model;
     if (!['low', 'medium', 'high'].includes(x.effort)) x.effort = DEF.effort;
     if (!x.notes || typeof x.notes !== 'object') x.notes = {};
+    x.plugin = pluginById(x.plugin).id;
     return x;
   } catch { return { ...DEF }; }
 }
@@ -100,9 +104,12 @@ function render(): void {
   const r3 = el('div', 'row');
   const name = inp('gName'); name.addEventListener('input', renderNotes);
   r3.append(field(t().gName, name), field(t().gKind, select('gKind', Object.entries(t().gKindOpt) as [string, string][], (v) => { s.gKind = v as 'pc' | 'browser'; })));
+  const pl = el('p', 'help', pluginById(s.plugin).about[ui]);
+  const r3b = el('div', 'row');
+  r3b.append(field(t().plugin, select('plugin', PLUGINS.map((p) => [p.id, p.name[ui]] as [string, string]), (v) => { s.plugin = v; pl.textContent = pluginById(v).about[ui]; })));
   const ta = el('textarea'); ta.id = 'f-gNotes'; ta.rows = 4; ta.placeholder = t().gNotesPh; ta.value = s.gNotes;
   ta.addEventListener('input', () => { s.gNotes = ta.value; save(); });
-  g.append(r3, field(t().gNotes, ta), check('gSave', t().gSave, s.gSave, (v) => { s.gSave = v; }), check(null, t().gSolo, solo, (v) => { solo = v; }));
+  g.append(r3, r3b, pl, field(t().gNotes, ta), check('gSave', t().gSave, s.gSave, (v) => { s.gSave = v; }), check(null, t().gSolo, solo, (v) => { solo = v; }));
 
   const r = $('run'); r.replaceChildren(el('h2', '', t().sRun));
   const r4 = el('div', 'row');
@@ -185,7 +192,7 @@ async function start(): Promise<void> {
     stopped: () => invoke<boolean>('leallitva'),
     log: logLine,
     notes: (n) => { s.notes[cfg.game.name] = n; save(); const p = document.getElementById('notesText'); if (p) p.textContent = n; },
-  });
+  }, pluginById(s.plugin));
 
   if (recording) { try { const f = await obs.stopRecord(); if (f) logLine({ kind: 'say', text: `OBS: ${f}` }); } catch (e) { logLine({ kind: 'say', text: (e as Error).message }); } }
   await win.unminimize(); await win.setFocus();

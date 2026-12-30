@@ -1,6 +1,7 @@
 // Ga-Ag ügynök-hurok: képernyőkép → Claude (computer toolset) → egér/billentyű → újra.
 // Függőségek injektálva (Deps), így Node-ban tesztelhető, Tauri nélkül.
 import type Anthropic from '@anthropic-ai/sdk';
+import { GENERIC, type GaagPlugin } from './plugins.ts';
 
 type Msg = Anthropic.Beta.BetaMessage;
 type Param = Anthropic.Beta.BetaMessageParam;
@@ -91,7 +92,8 @@ const TOOL_STOP: Anthropic.Beta.BetaTool = {
   strict: true,
 };
 
-export function systemPrompt(c: RunConfig): string {
+export function systemPrompt(c: RunConfig, p: GaagPlugin = GENERIC): string {
+  const extra = p.prompt?.(c)?.trim();
   const langName = c.lang === 'hu' ? 'Hungarian' : 'US English';
   return [
     `You are Ga-Ag, a gaming agent. You play a single-player video game on this computer for its owner, who bought the game and wants its story recorded on video (OBS is recording the screen). Your job is to make steady progress through the main story so the recording shows it well.`,
@@ -114,6 +116,7 @@ export function systemPrompt(c: RunConfig): string {
     `- Never press Ctrl+Alt+End: that is the owner's emergency stop.`,
     ``,
     `Working method: after each group of actions, take a screenshot and check in one short sentence whether it worked. Group simple actions into one turn when you are confident. Keep your notes current with the naplo tool. Write notes and messages for the owner in ${langName}.`,
+    ...(extra ? [``, `Game-specific knowledge (plugin "${p.id}"):`, extra] : []),
   ].join('\n');
 }
 
@@ -128,8 +131,35 @@ function firstUser(c: RunConfig, notes: string, episode: number): Param {
 
 type ToolUse = { id: string; name: string; input: unknown; toolset_name?: string };
 
-export async function play(c: RunConfig, d: Deps): Promise<Result> {
-  const system = systemPrompt(c);
+export async function play(c: RunConfig, d: Deps, p: GaagPlugin = GENERIC): Promise<Result> {
+  const ptools = p.tools ?? [];
+  const reserved = new Set(['naplo', 'megallas']);
+  for (const t of ptools) {
+    if (reserved.has(t.def.name)) throw new Error(`Plugin ${p.id}: tool name ${t.def.name} is taken.`);
+    reserved.add(t.def.name);
+  }
+  if (await d.stopped()) return { reason: 'leallitva', text: '', turns: 0, usd: 0, notes: c.notes || '' };
+  try {
+    await p.start?.(c);
+  } catch (err) {
+    const text = `${p.id}: ${err instanceof Error ? err.message : String(err)}`;
+    d.log({ kind: 'end', reason: 'hiba', text });
+    return { reason: 'hiba', text, turns: 0, usd: 0, notes: c.notes || '' };
+  }
+  try {
+    return await loop(c, d, p);
+  } finally {
+    try { await p.stop?.(); } catch (err) { d.log({ kind: 'say', text: `${p.id} stop: ${err instanceof Error ? err.message : String(err)}` }); }
+  }
+}
+
+async function loop(c: RunConfig, d: Deps, p: GaagPlugin): Promise<Result> {
+  const system = systemPrompt(c, p);
+  const ptools = p.tools ?? [];
+  const tools = [
+    ...(p.computer !== false ? [{ type: 'computer_toolset_20260801' }] : []),
+    TOOL_NOTES, TOOL_STOP, ...ptools.map((t) => t.def),
+  ];
   let notes = c.notes || '';
   let usd = 0;
   let turn = 0;
@@ -161,7 +191,7 @@ export async function play(c: RunConfig, d: Deps): Promise<Result> {
           thinking: { type: 'adaptive', display: 'updates' },
           output_config: { effort: c.effort },
           cache_control: { type: 'ephemeral' },
-          tools: [{ type: 'computer_toolset_20260801' }, TOOL_NOTES, TOOL_STOP],
+          tools,
           messages,
         } as Anthropic.Beta.MessageCreateParamsNonStreaming);
       } catch (err) {
@@ -209,7 +239,20 @@ export async function play(c: RunConfig, d: Deps): Promise<Result> {
             stop = { ok: (['kesz', 'elakadtam', 'veszely'].includes(inp.ok) ? inp.ok : 'elakadtam') as EndReason, text: String(inp.uzenet ?? '') };
             results.push({ ...base, content: 'OK' } as Block);
           } else {
-            results.push({ ...base, is_error: true, content: `Unknown tool ${u.name}` } as Block);
+            const pt = ptools.find((t) => t.def.name === u.name);
+            if (!pt) {
+              results.push({ ...base, is_error: true, content: `Unknown tool ${u.name}` } as Block);
+            } else {
+              try {
+                const out = await pt.run(u.input);
+                results.push({ ...base, content: out || 'OK' } as Block);
+                d.log({ kind: 'act', name: u.name, input: u.input, ok: true, out });
+              } catch (err) {
+                const m = err instanceof Error ? err.message : String(err);
+                results.push({ ...base, is_error: true, content: m } as Block);
+                d.log({ kind: 'act', name: u.name, input: u.input, ok: false, out: m });
+              }
+            }
           }
           continue;
         }
@@ -231,6 +274,14 @@ export async function play(c: RunConfig, d: Deps): Promise<Result> {
           const m = err instanceof Error ? err.message : String(err);
           results.push({ ...base, is_error: true, content: m } as Block);
           d.log({ kind: 'act', name: u.name, input: u.input, ok: false, out: m });
+        }
+      }
+      if (p.status) {
+        try {
+          const st = await p.status();
+          if (st) results.push({ type: 'text', text: `[${p.id} status]\n${st}` });
+        } catch (err) {
+          d.log({ kind: 'say', text: `${p.id} status: ${err instanceof Error ? err.message : String(err)}` });
         }
       }
       messages.push({ role: 'user', content: results });
